@@ -101,3 +101,25 @@ Run the unit suite with `npm test -- --run` and browser tests with `npm run test
 ## Toolchain notes
 
 The project pins `jsdom` to `^26.1.0` for compatibility with the current Vitest/Testing Library setup. Keep Node.js and Vite on compatible supported versions; Vite may require a newer Node.js LTS than an older local installation provides. If a Node/Vite version warning appears, upgrade Node rather than adding unrelated compatibility packages.
+
+## Dialogs and notifications
+
+Import `Dialog` and `Toast` from `src/components/molecules`. See `ExampleFeature` for a working form with both components.
+
+- Pass `open`, `title`, and `onClose` to `Dialog`. Set `open` to false in `onClose` to handle Escape and the close button. Put content and actions in the children. The native modal manages focus.
+- Render a `Toast` with `variant`, `message`, and `onDismiss`. Errors use `role="alert"`. Warnings and successes use `role="status"`. The example displays one message at a time until dismissed or replaced.
+- Use `closeLabel` and `dismissLabel` to customize the buttons. The CSS limits overlay size and allows scrolling on small screens.
+
+## Navigation and feedback
+
+Open **Help** in the example to try the drawer, tabs, inline alert and accordion. Add two rows to reach page two. Filter by a missing name to try the empty state.
+
+| Component | Import from | Usage |
+| --- | --- | --- |
+| LoadingIndicator | atoms | Mount while work is pending. Set `label` to describe the operation. |
+| Alert | molecules | Pass `variant` (info, success, warning or error) and inline content as children. |
+| Drawer | molecules | Use the same open, title and close props as Dialog. Set `side` to start or end (default). |
+| Accordion | molecules | Provide `items` with unique ids, titles and content. Set `multiple` to allow multiple open sections. |
+| EmptyState | molecules | Supply a `title` and optional children such as a recovery action. |
+| Pagination | molecules | Supply a one-based `page`, `pageCount` and `onPageChange`. The caller slices the data. Controls hide below two pages. |
+| Tabs | organisms | Provide a group `label` and `items` with unique whitespace-free ids, labels and content. Optionally select a `defaultId`. Left, Right, Home and End move focus and activate tabs. |

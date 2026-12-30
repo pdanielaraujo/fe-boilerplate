@@ -1,0 +1,7 @@
+.dialog {
+  box-sizing: border-box;
+  max-inline-size: min(32rem, 100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

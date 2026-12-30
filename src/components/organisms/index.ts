@@ -1,3 +1,5 @@
 export { DataTable } from './DataTable/DataTable'
 export { dataTableFeatures } from './DataTable/DataTable'
 export type { DataTableColumn, DataTableProps } from './DataTable/DataTable'
+export { Tabs } from './Tabs/Tabs'
+export type { TabsProps } from './Tabs/Tabs'

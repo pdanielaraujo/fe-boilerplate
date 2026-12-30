@@ -7,19 +7,23 @@ import {
   Button,
   CurrencyInput,
   Input,
+  LoadingIndicator,
   PercentageInput,
 } from '../../components/atoms'
-import { FormField } from '../../components/molecules'
+import { Dialog, EmptyState, FormField, Pagination, Toast } from '../../components/molecules'
+import type { ToastProps } from '../../components/molecules'
 import { dataTableFeatures, DataTable } from '../../components/organisms'
 import type { DataTableColumn } from '../../components/organisms'
 import { exampleSchema } from './exampleSchema'
 import type { ExampleFormValues } from './exampleSchema'
 import { useAppStore } from '../../stores/useAppStore'
 
+import { ExampleHelp } from './ExampleHelp'
 import './exampleFeature.css'
 
 type ExampleRow = ExampleFormValues & { id: string }
 
+const pageSize = 2
 const initialRows: ExampleRow[] = [
   { id: 'example-1', name: 'Starter row', amount: '100.00', percentage: '25' },
 ]
@@ -51,6 +55,13 @@ const exampleResolver: Resolver<ExampleFormValues> = async (values) => {
 
 export function ExampleFeature() {
   const [rows, setRows] = useState(initialRows)
+  const [filter, setFilter] = useState('')
+  const [page, setPage] = useState(1)
+  const matches = rows.filter((row) => row.name.toLowerCase().includes(filter.trim().toLowerCase()))
+  const start = (page - 1) * pageSize
+
+  const [confirmDiscard, setConfirmDiscard] = useState(false)
+  const [toast, setToast] = useState<Pick<ToastProps, 'variant' | 'message'> | null>(null)
   const { isSidebarOpen, toggleSidebar } = useAppStore()
   const form = useForm<ExampleFormValues>({
     defaultValues: { name: '', amount: '', percentage: '' },
@@ -59,7 +70,14 @@ export function ExampleFeature() {
 
   const onSubmit = (values: ExampleFormValues) => {
     setRows((currentRows) => [...currentRows, { ...values, id: `example-${currentRows.length + 1}` }])
+    setFilter('')
+    setPage(Math.ceil((rows.length + 1) / pageSize))
     form.reset()
+    setToast({ variant: 'success', message: 'Row added.' })
+  }
+
+  const onInvalid = () => {
+    setToast({ variant: 'error', message: 'Check the form values before adding a row.' })
   }
 
   return (
@@ -69,8 +87,9 @@ export function ExampleFeature() {
       <Button onClick={toggleSidebar} aria-expanded={isSidebarOpen}>
         Toggle status panel
       </Button>
+      <ExampleHelp />
       {isSidebarOpen ? <aside aria-label="Status panel">Example status: ready</aside> : null}
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onInvalid={onInvalid} onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
         <FormField
           id="example-name"
           label="Name"
@@ -137,13 +156,53 @@ export function ExampleFeature() {
             />
           )}
         </FormField>
-        <Button type="submit">Add row</Button>
+        <Button type="submit" disabled={form.formState.isSubmitting}>Add row</Button>
+        {form.formState.isSubmitting && <LoadingIndicator label="Adding row..." />}
+        <Button onClick={() => setConfirmDiscard(true)}>Discard draft</Button>
       </form>
-      <DataTable
-        data={rows}
-        columns={columns}
-        caption="Example local data"
+      <Dialog
+        open={confirmDiscard}
+        title="Discard draft?"
+        closeLabel="Cancel"
+        onClose={() => setConfirmDiscard(false)}
+      >
+        <p>This clears the form and keeps all rows in the table.</p>
+        <Button onClick={() => {
+          form.reset()
+          setConfirmDiscard(false)
+          setToast({ variant: 'warning', message: 'Draft discarded. This cannot be undone.' })
+        }}>
+          Discard
+        </Button>
+      </Dialog>
+      {toast && <Toast {...toast} onDismiss={() => setToast(null)} />}
+      <Input
+        type="search"
+        label="Filter rows by name"
+        value={filter}
+        onChange={(event) => {
+          setFilter(event.target.value)
+          setPage(1)
+        }}
       />
+      {matches.length ? (
+        <>
+          <DataTable
+            data={matches.slice(start, start + pageSize)}
+            columns={columns}
+            caption="Example local data"
+          />
+          <Pagination
+            page={page}
+            pageCount={Math.ceil(matches.length / pageSize)}
+            onPageChange={setPage}
+          />
+        </>
+      ) : (
+        <EmptyState title="No matching rows">
+          <Button onClick={() => setFilter('')}>Clear filter</Button>
+        </EmptyState>
+      )}
     </section>
   )
 }
