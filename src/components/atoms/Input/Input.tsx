@@ -17,6 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       error,
       description,
       'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref,
@@ -40,6 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           aria-describedby={describedBy}
+          aria-invalid={ariaInvalid ?? (error ? true : undefined)}
           {...props}
         />
         {description ? <p id={descriptionId}>{description}</p> : null}
