@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Dependencies are limited to React, Vite/TypeScript tooling, TanStack Query, Axios, Zustand, TanStack Table, React Hook Form, and Zod, plus their required React/type packages.
+- Dependencies are limited to React, Vite/TypeScript tooling, TanStack Query, Axios, Zustand, TanStack Table, React Hook Form, and Zod, plus required React, Node, and tooling type packages.
 - Routing uses React Router; testing uses Vitest + jsdom + Testing Library for unit/component tests and Playwright for E2E tests.
 - Linting uses ESLint flat config with TypeScript, React Hooks, and React Refresh rules.
 - Components use native HTML elements and standard attributes such as label, input, select, textarea, button, table, inputMode, min, max, and step.
@@ -56,7 +56,7 @@
 
 - [ ] Step 1: Create the package manifest and install only the approved dependencies
 
-Use the latest compatible versions of React, React DOM, React Router, TanStack Query, Axios, Zustand, TanStack Table, React Hook Form, Zod, Vitest, jsdom, Testing Library, Playwright, ESLint, typescript-eslint, eslint-plugin-react-hooks, and eslint-plugin-react-refresh; add Vite, TypeScript, and the required React/Vite type packages as development tooling.
+Use the latest compatible versions of React, React DOM, React Router, TanStack Query, Axios, Zustand, TanStack Table, React Hook Form, Zod, Vitest, jsdom, Testing Library, Playwright, ESLint, typescript-eslint, eslint-plugin-react-hooks, and eslint-plugin-react-refresh; add Vite, TypeScript, @types/node, and the required React/Vite type packages as development tooling.
 
 - [ ] Step 2: Configure TypeScript for a Vite React app
 
