@@ -5,13 +5,20 @@ import { createFormFieldIds } from '../../../lib/forms/createFormFieldIds'
 
 import './FormField.css'
 
+export type FormFieldRenderProps = {
+  inputId: string
+  describedBy?: string
+  required: boolean
+  invalid: boolean
+}
+
 export type FormFieldProps = {
   id: string
   label: string
   description?: string
   error?: string
   required?: boolean
-  children: ReactNode
+  children: (props: FormFieldRenderProps) => ReactNode
 }
 
 export function FormField({
@@ -33,7 +40,12 @@ export function FormField({
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
       </label>
-      {children}
+      {children({
+        inputId,
+        describedBy,
+        required,
+        invalid: Boolean(error),
+      })}
       {description ? <p id={descriptionId}>{description}</p> : null}
       {error ? <FormError id={errorId}>{error}</FormError> : null}
     </div>

@@ -9,11 +9,12 @@ import type {
 } from 'react-hook-form'
 
 import { FormField } from '../FormField/FormField'
+import type { FormFieldRenderProps } from '../FormField/FormField'
 
 export type RhfFieldRenderProps<
   TFieldValues extends FieldValues,
   TName extends FieldPath<TFieldValues>,
-> = {
+> = FormFieldRenderProps & {
   field: ControllerRenderProps<TFieldValues, TName>
   fieldState: ControllerFieldState
 }
@@ -26,20 +27,27 @@ export type RhfFieldProps<
   name: TName
   label: string
   description?: string
+  required?: boolean
   render: (props: RhfFieldRenderProps<TFieldValues, TName>) => ReactNode
 }
 
 export function RhfField<
   TFieldValues extends FieldValues,
   TName extends FieldPath<TFieldValues>,
->({ control, name, label, description, render }: RhfFieldProps<TFieldValues, TName>): ReactElement {
+>({ control, name, label, description, required, render }: RhfFieldProps<TFieldValues, TName>): ReactElement {
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <FormField id={String(name)} label={label} description={description}>
-          {render({ field, fieldState })}
+        <FormField
+          id={String(name)}
+          label={label}
+          description={description}
+          error={fieldState.error?.message}
+          required={required}
+        >
+          {(formFieldProps) => render({ field, fieldState, ...formFieldProps })}
         </FormField>
       )}
     />

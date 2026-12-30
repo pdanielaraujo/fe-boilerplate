@@ -22,20 +22,30 @@ export function MoleculeContract() {
         error="Email is required"
         required
       >
-        <input
-          id={ids.inputId}
-          aria-describedby={`${ids.descriptionId} ${ids.errorId}`}
-        />
+        {({ inputId, describedBy, required, invalid }) => (
+          <input
+            id={inputId}
+            aria-describedby={describedBy}
+            required={required}
+            aria-required={required}
+            aria-invalid={invalid}
+          />
+        )}
       </FormField>
       <RhfField
         control={form.control}
         name="email"
         label="Email"
-        render={({ field, fieldState }) => (
+        required
+        render={({ field, fieldState, inputId, describedBy, required, invalid }) => (
           <input
             {...field}
-            id={ids.inputId}
-            aria-invalid={fieldState.invalid}
+            id={inputId}
+            aria-describedby={describedBy}
+            required={required}
+            aria-required={required}
+            aria-invalid={invalid}
+            data-controller-invalid={fieldState.invalid}
           />
         )}
       />
