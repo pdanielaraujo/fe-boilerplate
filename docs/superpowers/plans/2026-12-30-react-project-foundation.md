@@ -185,7 +185,7 @@ Expected: All atom contract usages compile and the bundle succeeds.
 - Create: src/lib/forms/createFormFieldIds.ts
 
 **Interfaces:**
-- FormField({ id, label, description, error, required, children }): JSX.Element provides label/description/error relationships around a supplied control.
+- FormField({ id, label, description, error, required, children }): JSX.Element provides label/description/error relationships through an explicit render-prop control composition; children receives inputId, describedBy, required, and invalid props for the actual native control.
 - RhfField<TFieldValues>({ control, name, label, description, render }): JSX.Element uses React Hook Form Controller and passes { field, fieldState } to render.
 - createFormFieldIds(id: string): { inputId: string; descriptionId: string; errorId: string } returns deterministic IDs.
 
