@@ -1,10 +1,7 @@
+import { ExampleFeature } from '../../features/example/ExampleFeature'
+
 export function ExamplePlaceholder() {
-  return (
-    <>
-      <h1>React Project Foundation</h1>
-      <p>Application shell ready.</p>
-    </>
-  )
+  return <ExampleFeature />
 }
 
 export function NotFound() {
