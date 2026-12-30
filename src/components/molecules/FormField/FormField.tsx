@@ -17,6 +17,7 @@ export type FormFieldProps = {
   label: string
   description?: string
   error?: string
+  invalid?: boolean
   required?: boolean
   children: (props: FormFieldRenderProps) => ReactNode
 }
@@ -26,6 +27,7 @@ export function FormField({
   label,
   description,
   error,
+  invalid,
   required = false,
   children,
 }: FormFieldProps): ReactElement {
@@ -44,7 +46,7 @@ export function FormField({
         inputId,
         describedBy,
         required,
-        invalid: Boolean(error),
+        invalid: invalid ?? Boolean(error),
       })}
       {description ? <p id={descriptionId}>{description}</p> : null}
       {error ? <FormError id={errorId}>{error}</FormError> : null}

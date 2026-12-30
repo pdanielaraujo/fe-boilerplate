@@ -20,6 +20,7 @@ export function MoleculeContract() {
         label="Email"
         description="Use your work email."
         error="Email is required"
+        invalid
         required
       >
         {({ inputId, describedBy, required, invalid }) => (

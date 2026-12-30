@@ -45,6 +45,7 @@ export function RhfField<
           label={label}
           description={description}
           error={fieldState.error?.message}
+          invalid={fieldState.invalid}
           required={required}
         >
           {(formFieldProps) => render({ field, fieldState, ...formFieldProps })}
