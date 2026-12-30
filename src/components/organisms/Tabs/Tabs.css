@@ -1,0 +1,18 @@
+.tabs {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tabs > [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tabs [role="tab"] {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  text-decoration: underline;
+}

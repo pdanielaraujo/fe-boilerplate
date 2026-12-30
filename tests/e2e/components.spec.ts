@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 320, height: 568 } })
+
+test('help drawer supports keyboard navigation and grouped disclosures', async ({ page }) => {
+  await page.goto('/')
+  const help = page.getByRole('button', { name: 'Help' })
+  await help.click()
+  const drawer = page.getByRole('dialog', { name: 'Example help' })
+  await expect(drawer).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Tab')
+  await expect(drawer.getByRole('tab', { name: 'Form' })).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(drawer.getByRole('tabpanel', { name: 'Rows' })).toBeVisible()
+  await expect(drawer.getByRole('status')).toContainText('Reloading')
+  await page.keyboard.press('Home')
+  await drawer.getByText('Amount', { exact: true }).click()
+  await expect(drawer.getByText(/Enter zero/)).toBeVisible()
+  await drawer.getByText('Percentage', { exact: true }).click()
+  await expect(drawer.getByText(/Enter zero/)).toBeHidden()
+  await expect(drawer.getByText(/Enter a value/)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(help).toBeFocused()
+})
+
+test('adding, paging and filtering rows on a narrow screen', async ({ page }) => {
+  await page.goto('/')
+  for (const name of ['Second', 'Third']) {
+    await page.getByRole('textbox', { name: 'Name' }).fill(name)
+    await page.getByRole('spinbutton', { name: 'Amount' }).fill('10')
+    await page.getByRole('spinbutton', { name: 'Percentage' }).fill('30')
+    await page.getByRole('button', { name: 'Add row' }).click()
+    await page.getByRole('button', { name: 'Dismiss' }).click()
+  }
+  await expect(page.getByRole('cell', { name: 'Third' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Previous' }).click()
+  await expect(page.getByRole('cell', { name: 'Second' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('searchbox').fill('absent')
+  await expect(page.getByRole('heading', { name: 'No matching rows' })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filter' }).click()
+  await expect(page.getByRole('cell', { name: 'Starter row' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})

@@ -1,0 +1,13 @@
+.toast {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1;
+  box-sizing: border-box;
+  max-inline-size: min(28rem, 100% - 2rem);
+  max-block-size: 50dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: Canvas;
+  color: CanvasText;
+}
